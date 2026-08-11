@@ -7,7 +7,6 @@ export default function Home() {
 
   return (
     <main style={styles.container}
-      style={styles.container}
       onClick={() => router.push("/dashboard")}
     >
 
