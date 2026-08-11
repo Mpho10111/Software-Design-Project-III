@@ -17,6 +17,10 @@
 /.next/
 /out/
 
+# local database
+/data/*.sqlite
+/data/*.sqlite-*
+
 # production
 /build
 
