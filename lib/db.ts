@@ -21,6 +21,12 @@ export function getDatabase() {
     return globalDatabase.plannerDatabase;
   }
 
+  if (globalDatabase.plannerDatabase) {
+    globalDatabase.plannerDatabase.close();
+    delete globalDatabase.plannerDatabase;
+    delete globalDatabase.plannerDatabasePath;
+  }
+
   fs.mkdirSync(path.dirname(databasePath), { recursive: true });
 
   const database = new DatabaseSync(databasePath);
@@ -33,4 +39,14 @@ export function getDatabase() {
   globalDatabase.plannerDatabasePath = databasePath;
 
   return database;
+}
+
+export function closeDatabaseForTests() {
+  const globalDatabase = globalThis as DatabaseGlobal;
+
+  if (globalDatabase.plannerDatabase) {
+    globalDatabase.plannerDatabase.close();
+    delete globalDatabase.plannerDatabase;
+    delete globalDatabase.plannerDatabasePath;
+  }
 }
